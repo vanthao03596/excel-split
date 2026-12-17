@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<title>Excel file splitter</title>
+<meta name="description" content="Split an Excel file into smaller files, each with the header row. Runs in your browser, so your data is never uploaded.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0b0b'/%3E%3Cpath d='M7 7h18v5H7zM7 15h18v3H7zM7 21h18v3H7z' fill='%23b8f5d0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="controls">
+    <h1>Split an Excel file</h1>
+    <p>Your file is processed on your own device. It is never uploaded or stored.</p>
+
+    <label id="drop" for="file">
+      <strong id="drop-title">Choose a file or drop it here</strong>
+      <span id="drop-note">.xlsx, .xls, .csv</span>
+      <input id="file" type="file" accept=".xlsx,.xls,.xlsm,.csv">
+    </label>
+
+    <p id="error" role="alert" hidden></p>
+
+    <form id="form" novalidate>
+      <div id="sheet-field" hidden>
+        <label for="sheet">Sheet to split</label>
+        <select id="sheet"></select>
+      </div>
+
+      <div>
+        <label for="size">Rows per file, not counting the header</label>
+        <div id="size-row">
+          <input id="size" type="text" inputmode="numeric" autocomplete="off" value="1,000" aria-describedby="size-error">
+          <button type="button" class="preset" data-size="1000">1,000</button>
+          <button type="button" class="preset" data-size="5000">5,000</button>
+          <button type="button" class="preset" data-size="10000">10,000</button>
+        </div>
+        <p id="size-error" role="alert" hidden></p>
+      </div>
+
+      <button id="go" type="submit" disabled>Split file</button>
+    </form>
+  </section>
+
+  <section id="preview" aria-live="polite">
+    <p id="plan-label"></p>
+    <p id="plan-count"></p>
+    <p id="plan-detail"></p>
+    <div id="sheets" aria-hidden="true"></div>
+    <p id="plan-header" hidden></p>
+    <p id="plan-warning" hidden></p>
+  </section>
+
+  <section id="results" hidden>
+    <div id="results-head">
+      <h2 id="results-title" tabindex="-1"></h2>
+      <button id="zip" type="button" hidden>Download all (.zip)</button>
+    </div>
+    <progress id="progress" aria-label="Splitting progress"></progress>
+    <ol id="list"></ol>
+  </section>
+</main>
+<noscript>This page needs JavaScript to split files.</noscript>
+<script src="app.js"></script>
+</body>
+</html>
